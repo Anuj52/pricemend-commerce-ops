@@ -9,7 +9,7 @@ def run():
         "draft_statutory_notice",
         {
             "country": "GB",
-            "reason": "defective",
+            "reason": "faulty",
             "merchant_name": "Currys",
             "order_number": "CUR-9928412",
             "order_date": "2026-11-28",

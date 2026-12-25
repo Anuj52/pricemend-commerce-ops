@@ -30,7 +30,7 @@ export function AgentGuardTab({ onActivity }: { onActivity: () => void }) {
   ]);
 
   const [offers, setOffers] = useState<OfferRow[]>([
-    { retailer_id: 'bestbuy', price: 349.99, shipping: 0 },
+    { retailer_id: 'best_buy', price: 349.99, shipping: 0 },
     { retailer_id: 'amazon', price: 359.0, shipping: 0 },
     { retailer_id: 'target', price: 354.99, shipping: 5.99 },
   ]);
@@ -89,7 +89,7 @@ export function AgentGuardTab({ onActivity }: { onActivity: () => void }) {
         <div className="field-row">
           <label>
             Retailer ID
-            <input value={retailerId} onChange={(e) => setRetailerId(e.target.value)} placeholder="bestbuy" />
+            <input value={retailerId} onChange={(e) => setRetailerId(e.target.value)} placeholder="best_buy" />
           </label>
           <label>
             Buyer country

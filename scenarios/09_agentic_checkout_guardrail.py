@@ -6,7 +6,7 @@ def run():
     guard = mcp(
         "checkout_guardrail",
         {
-            "retailer_id": "bestbuy",
+            "retailer_id": "best_buy",
             "country": "US",
             "channel": "online",
             "member": False,
@@ -22,7 +22,7 @@ def run():
         "compare_offers",
         {
             "offers": [
-                {"retailer_id": "bestbuy", "price": 599.95, "shipping": 0},
+                {"retailer_id": "best_buy", "price": 599.95, "shipping": 0},
                 {"retailer_id": "amazon", "price": 609.00, "shipping": 0},
                 {"retailer_id": "target", "price": 604.99, "shipping": 5.99},
             ],

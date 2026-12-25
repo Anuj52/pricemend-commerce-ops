@@ -17,9 +17,9 @@ Total: $431.97"""
 def run():
     parsed = mcp("parse_receipt", {"text": RECEIPT, "member": False})
     time.sleep(random.uniform(1.3, 2.5))
-    score = mcp("merchant_score", {"retailer_id": "bestbuy"})
+    score = mcp("merchant_score", {"retailer_id": "best_buy"})
     time.sleep(random.uniform(1.1, 2.1))
-    recall = mcp("check_recall", {"receipt_line": "Anker PowerCore 10000mAh Power Bank Model A1263", "retailer_id": "bestbuy", "purchase_date": "2026-12-10"})
+    recall = mcp("check_recall", {"receipt_line": "Anker PowerCore 10000mAh Power Bank Model A1263", "retailer_id": "best_buy", "purchase_date": "2026-12-10"})
     out = {"scenario": "06_bestbuy_receipt_recovery", "parsed_ok": parsed["ok"], "score": score, "recall": recall}
     print(json.dumps(out, indent=2)[:1200])
     return out

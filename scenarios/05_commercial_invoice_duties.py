@@ -11,7 +11,7 @@ def run():
             "mode": "ocean",
             "claim_preference": False,
             "lines": [
-                {"description": "Cast iron Dutch oven cookware 6qt", "hts_code": "7323.91.5000", "value": 4200, "quantity": 120},
+                {"description": "Cotton fleece hoodie pullover", "hts_code": "6110.20.2079", "value": 4200, "quantity": 120},
                 {"description": "Rechargeable LED aluminum desk lamp with USB-C", "hts_code": "9405.21.8010", "value": 3100, "quantity": 250},
                 {"description": "6061 aluminum mountain bicycle frames", "hts_code": "8714.91.3000", "value": 9800, "quantity": 65},
             ],

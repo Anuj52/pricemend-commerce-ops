@@ -12,7 +12,7 @@ def run():
         },
     )
     time.sleep(random.uniform(1.3, 2.3))
-    uw = mcp("underwriting_quote", {"retailer_id": "bestbuy", "item_price": 899.0, "category": "electronics"})
+    uw = mcp("underwriting_quote", {"retailer_id": "best_buy", "item_price": 899.0, "category": "electronics"})
     time.sleep(random.uniform(1.1, 2.0))
     ucp = mcp("ucp_actions", {"retailer_id": "target", "country": "US"})
     time.sleep(random.uniform(0.9, 1.7))

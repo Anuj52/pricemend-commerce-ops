@@ -8,7 +8,7 @@ def run():
         {
             "origin": "CN",
             "value": 3200,
-            "hts_code": "8507.60.0020",
+            "hts_code": "8543.70.91.00",
             "description": "Anker 10000mAh Portable Charger A1263",
         },
     )
@@ -19,8 +19,8 @@ def run():
         body={
             "origin": "CN",
             "value": 5100,
-            "description": "Foldable lightweight infant baby stroller with aluminum frame",
-            "brand": "UPPAbaby",
+            "hts_code": "9405.21.80.10",
+            "description": "Rechargeable LED aluminum desk lamp with USB-C",
             "mode": "ocean",
         },
     )

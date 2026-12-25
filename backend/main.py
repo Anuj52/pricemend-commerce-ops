@@ -319,7 +319,7 @@ async def recovery_analyze(payload: RecoveryAnalyzeIn):
             "draft_statutory_notice",
             {
                 "country": payload.country,
-                "reason": "defective" if payload.dispute_type == "not_as_described" else "withdrawal",
+                "reason": "faulty" if payload.dispute_type == "not_as_described" else "withdrawal",
                 "retailer_id": detected_retailer,
                 "order_date": detected_purchase_date,
                 "delivery_date": payload.delivery_date,
@@ -477,10 +477,10 @@ async def mcp_chain(payload: McpChainIn):
     elif payload.preset == "recovery_audit":
         s1 = await client.mcp_call_tool("find_store", {"query": "Best Buy"})
         steps.append({"step": "1. find_store (Best Buy)", "result": s1})
-        s2 = await client.mcp_call_tool("merchant_score", {"retailer_id": "bestbuy"})
-        steps.append({"step": "2. merchant_score (bestbuy)", "result": s2})
-        s3 = await client.mcp_call_tool("return_deadline", {"store": "bestbuy", "purchased": "2026-12-12", "channel": "online", "member": False})
-        steps.append({"step": "3. return_deadline (bestbuy)", "result": s3})
+        s2 = await client.mcp_call_tool("merchant_score", {"retailer_id": "best_buy"})
+        steps.append({"step": "2. merchant_score (best_buy)", "result": s2})
+        s3 = await client.mcp_call_tool("return_deadline", {"store": "best_buy", "purchased": "2026-12-12", "channel": "online", "member": False})
+        steps.append({"step": "3. return_deadline (best_buy)", "result": s3})
         s4 = await client.mcp_call_tool("statutory_rights", {"country": "GB"})
         steps.append({"step": "4. statutory_rights (GB)", "result": s4})
 
@@ -488,7 +488,7 @@ async def mcp_chain(payload: McpChainIn):
         s1 = await client.mcp_call_tool(
             "checkout_guardrail",
             {
-                "retailer_id": "bestbuy",
+                "retailer_id": "best_buy",
                 "country": "US",
                 "channel": "online",
                 "items": [
@@ -502,7 +502,7 @@ async def mcp_chain(payload: McpChainIn):
             "compare_offers",
             {
                 "offers": [
-                    {"retailer_id": "bestbuy", "price": 349.99, "shipping": 0},
+                    {"retailer_id": "best_buy", "price": 349.99, "shipping": 0},
                     {"retailer_id": "amazon", "price": 359.00, "shipping": 0},
                     {"retailer_id": "target", "price": 354.99, "shipping": 0},
                 ],
