@@ -19,7 +19,7 @@ Payment: Visa ending in 4242`;
 
 export function RecoveryTab({ onActivity }: { onActivity: () => void }) {
   const [receiptText, setReceiptText] = useState(SAMPLE_RECEIPT);
-  const [country, setCountry] = useState('US');
+  const [country, setCountry] = useState('GB');
   const [network, setNetwork] = useState('visa');
   const [disputeType, setDisputeType] = useState('not_as_described');
   const [member, setMember] = useState(false);

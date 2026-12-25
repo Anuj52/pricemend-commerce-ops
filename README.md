@@ -6,6 +6,20 @@ A full-stack commerce operations workbench built on top of **Pricemend's REST AP
 
 Built with **FastAPI** (local/Python) + **Cloudflare Workers** (`worker/index.ts`, edge production hosting with BYOK key support) + **React / Vite / TypeScript** using a hybrid architecture: read-only interactive workflows run over Pricemend's zero-quota Streamable HTTP MCP server, while batch, commercial invoice, and binary PDF endpoints run over REST.
 
+## Screenshots (Live on Cloudflare Workers)
+
+### 1. MCP Explorer (30 Live Tools + Request Trace Log)
+![MCP Explorer](screenshots/01_mcp_explorer.png)
+
+### 2. Imports & Recalls (US Invoice Duties, Multi-Market Compare & CPSC Recall Flags)
+![Imports and Recalls](screenshots/02_imports_recalls.png)
+
+### 3. Receipts & Disputes (Receipt Parsing, Merchant Score & UK Statutory Notice)
+![Receipts and Disputes](screenshots/03_receipts_disputes.png)
+
+### 4. Checkout Checks (Cart Guardrail, Offer Ranking, EU Disclosures & UCP)
+![Checkout Checks](screenshots/04_checkout_checks.png)
+
 ## Architecture
 
 ```mermaid

@@ -13,28 +13,28 @@ interface ItemRow {
 
 const DEFAULT_ITEMS: ItemRow[] = [
   {
-    description: 'Anker PowerCore 10000mAh Power Bank',
-    hts_code: '8507.60.0020',
-    value: 2400,
-    quantity: 100,
-    brand: 'Anker',
-    model: 'A1263',
-  },
-  {
-    description: 'Insulated stainless steel travel mug 16oz',
-    hts_code: '',
-    value: 1850,
-    quantity: 200,
-    brand: '',
-    model: '',
-  },
-  {
     description: 'Wireless noise-cancelling headphones',
     hts_code: '8518.30.2000',
     value: 6200,
     quantity: 50,
     brand: 'Sony',
     model: 'WH-1000XM5',
+  },
+  {
+    description: 'Anker PowerCore 10000mAh Power Bank',
+    hts_code: '9405.21.80.10',
+    value: 2400,
+    quantity: 100,
+    brand: 'Anker',
+    model: 'A1263',
+  },
+  {
+    description: 'Cotton fleece pullover hoodie',
+    hts_code: '6110.20.2079',
+    value: 3100,
+    quantity: 120,
+    brand: '',
+    model: '',
   },
 ];
 
@@ -235,7 +235,7 @@ export function ShieldTab({ onActivity }: { onActivity: () => void }) {
             <div className="stat">
               <div className="stat-label">Recall flags</div>
               <div className="stat-value">
-                {recallItems.filter((r) => (r.verdict || r.resale_verdict || 'no_recall_found') !== 'no_recall_found').length} / {items.length}
+                {recallItems.filter((r) => (r.resale?.verdict || r.verdict || 'no_recall_found') !== 'no_recall_found').length} / {items.length}
               </div>
             </div>
           </div>
@@ -257,7 +257,7 @@ export function ShieldTab({ onActivity }: { onActivity: () => void }) {
                   </thead>
                   <tbody>
                     {recallItems.map((r: any, i: number) => {
-                      const verdict = r.verdict || r.resale_verdict || r.status || 'unknown';
+                      const verdict = r.resale?.verdict || r.verdict || r.resale_verdict || (r.recalled ? 'do_not_sell' : 'no_recall_found');
                       const matches = r.matches || r.recalls || [];
                       return (
                         <tr key={i}>
@@ -296,12 +296,13 @@ export function ShieldTab({ onActivity }: { onActivity: () => void }) {
                   <tbody>
                     {(result.market_comparisons || []).map((m: any) => {
                       const d = m.data || {};
-                      const total = d.total_duty ?? d.total_import_charges ?? d.total_payable ?? d.duty_amount ?? '—';
+                      const total = d.total_duty ?? d.total_import_charges ?? d.total_payable ?? d.total_taxes_and_duty ?? d.duty_amount ?? '—';
                       const rate = d.effective_rate_pct ?? d.effective_rate ?? d.total_rate_pct ?? '—';
+                      const cur = d.currency || (m.destination === 'GB' ? 'GBP' : m.destination === 'US' ? 'USD' : 'EUR');
                       return (
                         <tr key={m.destination}>
                           <td style={{ fontWeight: 600 }}>{m.destination}</td>
-                          <td className="mono">{typeof total === 'number' ? `$${total.toFixed(2)}` : String(total)}</td>
+                          <td className="mono">{typeof total === 'number' ? `${total.toFixed(2)} ${cur}` : String(total)}</td>
                           <td className="mono">{typeof rate === 'number' ? `${rate}%` : String(rate)}</td>
                         </tr>
                       );
@@ -316,10 +317,10 @@ export function ShieldTab({ onActivity }: { onActivity: () => void }) {
                     Estimated return cost ({returnCountry.toUpperCase()})
                   </div>
                   <dl className="kv-list">
-                    <dt>Net merchant cost</dt>
-                    <dd className="mono">{returnData.merchant_net_cost ?? returnData.total_return_cost ?? 'See raw'}</dd>
-                    <dt>Buyer refund</dt>
-                    <dd className="mono">{returnData.buyer_refund ?? returnData.refund_amount ?? 'See raw'}</dd>
+                    <dt>Merchant total cost</dt>
+                    <dd className="mono">{returnData.merchant_total_cost !== undefined ? `${returnData.merchant_total_cost} ${returnData.currency || ''}` : 'See raw'}</dd>
+                    <dt>Shopper net refund</dt>
+                    <dd className="mono">{returnData.shopper_net_refund !== undefined ? `${returnData.shopper_net_refund} ${returnData.currency || ''}` : 'See raw'}</dd>
                   </dl>
                 </div>
               )}

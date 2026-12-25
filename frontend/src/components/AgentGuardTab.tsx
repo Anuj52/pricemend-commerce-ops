@@ -24,9 +24,9 @@ export function AgentGuardTab({ onActivity }: { onActivity: () => void }) {
   const [returnProb, setReturnProb] = useState(0.25);
 
   const [cart, setCart] = useState<CartRow[]>([
-    { description: 'DJI Mini 4 Pro Drone', price: 759, quantity: 1, category: 'drones', condition: 'new' },
-    { description: 'Sony WH-1000XM5 Headphones', price: 299.99, quantity: 1, category: 'electronics', condition: 'open_box' },
-    { description: 'Clearance Winter Jacket', price: 89, quantity: 1, category: 'apparel', condition: 'final_sale' },
+    { description: 'DJI Mini 4 Pro Drone', price: 759, quantity: 1, category: '', condition: 'new' },
+    { description: 'Sony WH-1000XM5 Headphones', price: 299.99, quantity: 1, category: '', condition: 'open_box' },
+    { description: 'Clearance Winter Jacket', price: 89, quantity: 1, category: '', condition: 'final_sale' },
   ]);
 
   const [offers, setOffers] = useState<OfferRow[]>([
@@ -296,10 +296,10 @@ export function AgentGuardTab({ onActivity }: { onActivity: () => void }) {
                         <td style={{ fontWeight: 600 }}>{ro.retailer_id}</td>
                         <td className="mono">${Number(ro.price ?? 0).toFixed(2)}</td>
                         <td className="mono">
-                          {ro.expected_total_cost !== undefined
+                          {ro.expected_cost !== undefined
+                            ? `$${Number(ro.expected_cost).toFixed(2)}`
+                            : ro.expected_total_cost !== undefined
                             ? `$${Number(ro.expected_total_cost).toFixed(2)}`
-                            : ro.effective_cost !== undefined
-                            ? `$${Number(ro.effective_cost).toFixed(2)}`
                             : '—'}
                         </td>
                       </tr>
