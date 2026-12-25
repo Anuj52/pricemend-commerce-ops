@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api } from './api';
+import { api, getByokKey, setByokKey } from './api';
 import type { TraceEvent, UsageInfo } from './api';
 import { ShieldTab } from './components/ShieldTab';
 import { RecoveryTab } from './components/RecoveryTab';
@@ -13,6 +13,8 @@ export default function App() {
   const [usage, setUsage] = useState<UsageInfo | null>(null);
   const [traces, setTraces] = useState<TraceEvent[]>([]);
   const [mcpReady, setMcpReady] = useState(false);
+  const [byokOpen, setByokOpen] = useState(false);
+  const [byokDraft, setByokDraft] = useState(getByokKey());
 
   const refreshTelemetry = useCallback(async () => {
     try {
@@ -69,6 +71,39 @@ export default function App() {
         </div>
 
         <div className="topbar-right">
+          {byokOpen ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <input
+                type="password"
+                value={byokDraft}
+                onChange={(e) => setByokDraft(e.target.value)}
+                placeholder="pm_live_..."
+                style={{ width: 170, padding: '4px 8px', fontSize: 12 }}
+              />
+              <button
+                className="btn btn-sm btn-primary"
+                onClick={() => {
+                  setByokKey(byokDraft);
+                  setByokOpen(false);
+                  refreshTelemetry();
+                  refreshUsage();
+                }}
+              >
+                Use key
+              </button>
+              <button className="btn btn-sm btn-ghost" onClick={() => setByokOpen(false)}>
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button
+              className="meta-chip"
+              onClick={() => setByokOpen(true)}
+              title="Optionally use your own Pricemend API key (stored in browser session only)"
+            >
+              {getByokKey() ? 'Custom key active' : 'Use own key'}
+            </button>
+          )}
           <span className="meta-chip">
             <span className={`status-dot ${mcpReady ? '' : 'warn'}`} />
             {mcpReady ? 'MCP live' : 'MCP connecting'}

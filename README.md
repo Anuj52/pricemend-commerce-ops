@@ -1,8 +1,10 @@
 # Pricemend Commerce Ops Workbench
 
+**Live Demo (Cloudflare Workers):** https://pricemend-commerce-ops.pricemend-guard.workers.dev
+
 A full-stack commerce operations workbench built on top of **Pricemend's REST API (`/v1/...`)** and **30-tool Remote MCP Server (`/mcp`)**.
 
-Built with **FastAPI** + **React / Vite / TypeScript** using a hybrid architecture: read-only interactive workflows run over Pricemend's zero-quota Streamable HTTP MCP server, while batch, commercial invoice, and binary PDF endpoints run over REST.
+Built with **FastAPI** (local/Python) + **Cloudflare Workers** (`worker/index.ts`, edge production hosting with BYOK key support) + **React / Vite / TypeScript** using a hybrid architecture: read-only interactive workflows run over Pricemend's zero-quota Streamable HTTP MCP server, while batch, commercial invoice, and binary PDF endpoints run over REST.
 
 ## Architecture
 

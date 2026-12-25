@@ -36,9 +36,27 @@ export interface McpToolDef {
   };
 }
 
+export function getByokKey(): string {
+  return sessionStorage.getItem('pricemend_api_key') || '';
+}
+
+export function setByokKey(key: string): void {
+  const trimmed = key.trim();
+  if (trimmed) {
+    sessionStorage.setItem('pricemend_api_key', trimmed);
+  } else {
+    sessionStorage.removeItem('pricemend_api_key');
+  }
+}
+
+function authHeaders(): Record<string, string> {
+  const k = getByokKey();
+  return k ? { 'X-Pricemend-Key': k } : {};
+}
+
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
+    headers: { 'Content-Type': 'application/json', ...authHeaders(), ...(init?.headers || {}) },
     ...init,
   });
   if (!res.ok) {
@@ -61,7 +79,7 @@ export const api = {
   downloadEvidencePdf: async (body: unknown) => {
     const res = await fetch('/api/recovery/evidence-pdf', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify(body),
     });
     if (!res.ok) {
