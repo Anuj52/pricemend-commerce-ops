@@ -22,7 +22,7 @@ const DEFAULT_ITEMS: ItemRow[] = [
   },
   {
     description: 'Anker PowerCore 10000mAh Power Bank',
-    hts_code: '9405.21.80.10',
+    hts_code: '8507.60.00.90',
     value: 2400,
     quantity: 100,
     brand: 'Anker',
